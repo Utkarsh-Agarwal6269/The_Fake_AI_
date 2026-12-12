@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070b" />
+    <title>THE FAKE AI — Phase 0</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      body { background: #05070b; color: #b6d2dc; font: 12px/1.5 "Segoe UI", sans-serif; }
+      #game { position: relative; isolation: isolate; cursor: crosshair; }
+      #game canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+      #telemetry { position: absolute; z-index: 1; top: 20px; left: 22px; color: #8ca9b4; letter-spacing: .12em; line-height: 1.9; text-shadow: 0 1px 5px #000; pointer-events: none; }
+      #telemetry span { color: #d3edf2; }
+      #crosshair { position: absolute; z-index: 1; top: 50%; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #dffcff; box-shadow: 0 0 8px #61e9f4; transform: translate(-50%, -50%); pointer-events: none; }
+      #pointer-overlay { position: absolute; z-index: 1; top: calc(50% + 24px); left: 50%; padding: 8px 13px; border: 1px solid #6be4ed66; background: #071219b8; color: #b6faff; letter-spacing: .16em; font-size: 10px; transform: translateX(-50%); cursor: pointer; }
+      #subtitle { position: absolute; z-index: 1; right: 12%; bottom: 36px; left: 12%; display: flex; justify-content: center; gap: 12px; padding: 14px 20px; border: 1px solid #89c8d126; background: #050a0fc9; color: #d4e4e9; text-align: center; font-size: 14px; text-shadow: 0 1px 4px #000; }
+      .speaker { color: #64e6f0; font-size: 11px; letter-spacing: .18em; }
+      body.pointer-locked #pointer-overlay { display: none; }
+      @media (max-width: 600px) {
+        #telemetry { top: 12px; left: 12px; font-size: 10px; }
+        #subtitle { right: 5%; bottom: 18px; left: 5%; padding: 10px; font-size: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="game" aria-label="THE FAKE AI first-person experience">
+      <div id="telemetry" aria-live="polite">
+        <div>FPS <span id="fps">--</span></div>
+        <div>FRAME <span id="frame-time">--</span> ms</div>
+        <div>RENDERER <span id="renderer-name">Starting…</span></div>
+        <div>QUALITY <span id="quality-name">[2] Laptop Balanced</span></div>
+      </div>
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="pointer-overlay">CLICK TO ENTER</div>
+      <div id="subtitle">
+        <span class="speaker">ECHO</span>
+        <span>Good morning. Welcome to the facility. I have been informed that you're expected. I've been looking forward to meeting you.</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
